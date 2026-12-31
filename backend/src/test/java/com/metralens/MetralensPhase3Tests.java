@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -29,13 +30,15 @@ class MetralensPhase3Tests {
     }
 
     @Test
-    void categoriesSeededAndCreatable() throws Exception {
+    @WithMockUser(username = "inspector@metralens.gov.in", roles = {"INSPECTOR"})
+    void categoriesSeededAndReadableByAuthenticatedUser() throws Exception {
         mockMvc.perform(get("/api/categories"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].name").exists());
     }
 
     @Test
+    @WithMockUser(username = "inspector@metralens.gov.in", roles = {"INSPECTOR"})
     void inspectionLifecycleCreateGetRemarkAndValidation() throws Exception {
         mockMvc.perform(post("/api/inspections")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -53,7 +56,6 @@ class MetralensPhase3Tests {
                 .getResponse()
                 .getContentAsString();
 
-        // Extract numeric id from JSON response
         String idPart = createResponse.replaceAll(".*\"id\":(\\d+).*", "$1");
 
         mockMvc.perform(get("/api/inspections/" + idPart))
