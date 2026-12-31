@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:metralens_test;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+metralens:
+  jwt:
+    secret: test-jwt-secret-key-for-hs256-signing-minimum-256-bits-long-123456
+    expiration-ms: 86400000
+  storage:
+    images-dir: ./target/test-storage/images
+    reports-dir: ./target/test-storage/reports
